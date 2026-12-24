@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HamFrameSync | هماهنگ‌سازی صدا و تصویر در اندروید</title>
+<meta name="description" content="صدای میکروفون را روی گوشی با فیلم دوربین هماهنگ کنید. دانلود APK، راهنمای نصب و نمونهٔ تعاملی تایم‌لاین HamFrameSync.">
+<meta name="theme-color" content="#0d1319">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1319;color:#f0f3f6;font:17px/2 Tahoma,Arial,sans-serif;--mint:#69ebce;--line:#2b3843}
+main,nav,footer{width:min(1140px,91%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:21px 0;border-bottom:1px solid var(--line);font-size:15px}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--mint)}nav a,.btn{text-decoration:none}
+.brand{font:bold 20px Arial;display:flex;align-items:center;gap:10px;letter-spacing:-.7px}img{border-radius:11px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}.hero,.split{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center}.hero{padding:90px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,4.5vw,63px);line-height:1.55;letter-spacing:-1.6px}h2{font-size:30px;line-height:1.6}h3{font-size:19px}
+em{font-style:normal;color:var(--mint)}p,small,footer{color:#b4c1cc}p{margin:12px 0 24px}small{display:block;font-size:14px;margin-top:12px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--mint);color:#08241f;padding:12px 24px;border:0;border-radius:8px;font:bold 16px/1.8 Tahoma,Arial;cursor:pointer}
+.btn:hover,button:hover{background:#a5ffe9;color:#08241f}.eyebrow,bdi,output,code{font:14px/1.6 Consolas,monospace}.eyebrow{letter-spacing:2px;color:var(--mint);margin-bottom:20px}
+.deck{min-width:0;background:#151e27;border:1px solid #354450;padding:20px;border-radius:14px;box-shadow:0 28px 80px #0005}
+#tracks{display:block;width:100%;margin:16px 0;background:#0c141c;border-radius:6px}input{width:100%;accent-color:var(--mint);cursor:ew-resize;height:32px;margin:6px 0}
+output{color:#ffc172;font-size:17px}button{font-size:14px;padding:8px 16px}button+button{background:transparent;color:#dae4ee;border:1px solid #51606e}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:32px}article{border-top:2px solid #39515c;padding-top:15px}article bdi{color:var(--mint)}article p,details p,li{font-size:16px}ol{padding-right:20px}li{margin:10px 0}
+details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:bold}code{display:block;direction:ltr;overflow-wrap:anywhere;color:#b5c7d7}footer{padding:32px 0;font-size:14px}
+@media(max-width:820px){.hero,.split,.steps{grid-template-columns:1fr;gap:28px}.hero,section{padding:40px 0}.deck{padding:14px}.steps p{margin-bottom:0}nav{gap:12px}.brand{font-size:17px}nav .row{font-size:14px}h2{font-size:25px}body{font-size:16px}}
+</style></head>
+<body>
+<nav><a class="brand" dir="ltr" href="./"><img width="38" height="38" src="icon.png" alt="">HamFrameSync</a><div class="row"><a href="#guide">راهنما</a><a href="#download">نصب</a><a href="#faq">پرسش‌ها</a><a href="https://github.com/mahdiimalekpour/HamFrameSync">GitHub ↗</a></div></nav>
+<main>
+<section class="hero">
+<div><div class="eyebrow"><bdi>ANDROID  /  V1.0</bdi></div>
+<h1>یک تصویر، دو ضبط،<br><em>یک زمان مشترک</em></h1>
+<p>با دوربین فیلم گرفته‌اید و صدا را با میکروفون جدا ضبط کرده‌اید؟ HamFrameSync اختلاف زمان را پیدا می‌کند تا روی گوشی، صدای میکروفون را با تصویر هماهنگ کنید.</p>
+<a class="btn" href="https://github.com/mahdiimalekpour/HamFrameSync/releases/download/v1.0/HamFrameSync-1.0.apk">دانلود برای اندروید <span aria-hidden="true">↓</span></a>
+<small>نسخهٔ ۱٫۰ · اندروید ۸ به بالا · <bdi>11.8 MB</bdi></small></div>
+<div class="deck">
+<div class="row"><strong>هم‌زمانی را امتحان کنید</strong><output dir="ltr" id="ms" for="offset">+320 ms</output></div>
+<svg id="tracks" viewBox="0 0 500 238" dir="ltr" role="img" aria-label="موج سبز صدای دوربین و موج نارنجی صدای میکروفون است">
+<defs><pattern id="grid" width="50" height="220" patternUnits="userSpaceOnUse"><path d="M0 0V220" stroke="#394857"/></pattern></defs>
+<path fill="url(#grid)" d="M0 0H500V238H0Z"/>
+<g fill="#9eafbf" font-family="monospace" font-size="13"><text x="12" y="19">00:00</text><text x="226" y="19">00:01</text><text x="446" y="19">00:02</text>
+<text fill="#69ebce" x="12" y="49">A1   CAMERA</text><text fill="#ffc172" x="12" y="146">A2   MIC</text></g>
+<path id="camera" stroke="#69ebce" stroke-width="2.1"/><path id="mic" stroke="#ffc172" stroke-width="2.1"/>
+<path d="M250 27V232" stroke="#ff617a" stroke-width="1.5"/><path d="M244 25H256L250 34Z" fill="#ff617a"/></svg>
+<label for="offset" id="hint">موج نارنجی را با صدای دوربین هم‌تراز کنید.</label>
+<input id="offset" dir="ltr" type="range" min="-500" max="500" step="10" value="320">
+<div class="row"><button id="align">هم‌زمان کن</button><button id="reset">شروع دوباره</button></div>
+<small>نمونهٔ تعاملی با موج‌های نمایشی و بدون صدا</small></div></section>
+<section id="guide"><h2>از ضبط تا خروجی</h2><div class="steps">
+<article><bdi>01 / IMPORT</bdi><h3>دو فایل را انتخاب کنید</h3><p>در Camera video فیلم اصلی و در External audio صدای میکروفون را وارد کنید. برای تشخیص خودکار، هر دو ضبط باید بخشی از یک صدای مشترک را داشته باشند.</p></article>
+<article><bdi>02 / TIMELINE</bdi><h3>نقطهٔ شروع را پیدا کنید</h3><p>Find sync point را بزنید. با Open timeline وارد ویرایشگر شوید، صدای دوربین و میکروفون را جداگانه بشنوید و ترک A2 را بکشید. با Apply تنظیم را ثبت کنید.</p></article>
+<article><bdi>03 / EXPORT</bdi><h3>صدای نهایی را بسازید</h3><p>در Output settings صدای اصلی را جایگزین یا با ضبط دوم ترکیب کنید. برای ویدئو MP4 و برای صدای جدا WAV یا M4A را انتخاب کنید. سپس Export را بزنید و محل ذخیره را مشخص کنید.</p></article>
+</div></section>
+<section class="split" id="download"><div><h2>نصب روی گوشی</h2>
+<ol><li>فایل APK را از همین صفحه دریافت کنید.</li><li>فایل دانلودشده را باز کنید. اگر اندروید اجازهٔ نصب خواست، نام برنامه و منبع فایل را بررسی کنید و فقط برای همان منبع اجازه دهید.</li><li>پس از نصب، برنامه را باز کنید. اجازهٔ اعلان برای نمایش پیشرفت ذخیره در پس‌زمینه اختیاری است.</li></ol></div>
+<div><a class="btn" href="https://github.com/mahdiimalekpour/HamFrameSync/releases/download/v1.0/HamFrameSync-1.0.apk">دانلود APK نسخهٔ ۱٫۰ ↓</a>
+<p><a href="https://github.com/mahdiimalekpour/HamFrameSync/releases/tag/v1.0">جزئیات انتشار در گیت‌هاب</a></p>
+<details><summary>شناسه و اثر انگشت فایل</summary><code>com.example.hamframesync<br>SHA-256<br>AD53F0729B53B60C2C27ED69D41739695DA25B3EA42FC2CDB38A9102A5DB904B</code></details></div></section>
+<section id="faq"><h2>پرسش‌های متداول</h2>
+<details><summary>اگر ویدئوی آیفون در فهرست نبود چه کنم؟</summary><p>از Browse all files برای انتخاب MOV استفاده کنید. باز شدن فایل به کدک و پشتیبانی گوشی بستگی دارد. اگر صدای مشترک کافی نیست، از تنظیم دستی استفاده کنید.</p></details>
+<details><summary>آیا فایل‌های ضبط‌شده روی سرور فرستاده می‌شوند؟</summary><p>تحلیل و ساخت خروجی روی دستگاه انجام می‌شود. اگر فایل یا مقصدی از فضای ابری انتخاب کنید، دریافت و ذخیره به سرویس همان فضا وابسته است.</p></details>
+<details><summary>چطور دقت سینک را بررسی کنم؟</summary><p>روی صدایی کوتاه مثل دست زدن زوم کنید. با Set A و Set B محدوده را مشخص کنید و Loop را بزنید. هنگام پخش، حرکت تصویر را با صدا مقایسه کنید. تنظیم یک فریم و یک میلی‌ثانیه در دسترس است.</p></details>
+<details><summary>می‌توانم هر دو صدا را نگه دارم؟</summary><p>برای دو ترک جدا در MP4 گزینهٔ Two separate tracks را انتخاب کنید. این حالت به صدای AAC دوربین نیاز دارد. برای یک ترک ترکیبی، Mix both را بزنید و بلندی هر منبع را جدا تنظیم کنید.</p></details>
+<details><summary>اگر هنگام نصب خطای تداخل بسته دیدم چه کنم؟</summary><p>ممکن است نسخه‌ای با امضای متفاوت روی گوشی باشد. ابتدا از فایل‌ها و اطلاعات خود پشتیبان بگیرید. اگر مشکل باقی ماند، مدل گوشی و متن خطا را بدون اطلاعات شخصی در گیت‌هاب گزارش کنید.</p></details>
+</section>
+</main><footer><div>ساختهٔ <a href="https://github.com/mahdiimalekpour">سید محمد مهدی ملک پور</a> · کارشناس مهندسی نرم‌افزار</div><a href="https://github.com/mahdiimalekpour/HamFrameSync/issues">گزارش مشکل ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id), slider=el('offset');
+let path='';
+for(let x=0;x<500;x+=3){
+ let h=2;
+ for(const [t,w,v] of [[48,17,14],[110,22,25],[180,10,16],[250,13,39],[303,22,21],[391,17,32],[443,14,12]]) h+=v*Math.exp(-(((x-t)/w)**2));
+ h*=.55+.45*Math.abs(Math.sin(x*13.53));
+ path+='M'+x+' '+(-h)+'v'+2*h;
+}
+for(const id of ['camera','mic'])el(id).setAttribute('d',path);
+el('camera').setAttribute('transform','translate(0 88)');
+function render(){
+ const n=Number(slider.value);
+ el('mic').setAttribute('transform','translate('+n/4+' 188)');
+ el('ms').textContent=(n>0?'+':'')+n+' ms';
+ el('hint').textContent=n?'موج نارنجی را با صدای دوربین هم‌تراز کنید.':'دو موج هم‌زمان شدند.';
+}
+slider.oninput=render;
+el('align').onclick=()=>{slider.value=0;render()};
+el('reset').onclick=()=>{slider.value=320;render()};
+render();
+</script></body></html>
