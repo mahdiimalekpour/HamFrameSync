@@ -27,11 +27,11 @@ details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointe
 <nav><a class="brand" dir="ltr" href="./"><img width="38" height="38" src="icon.png" alt="">HamFrameSync</a><div class="row"><a href="#guide">راهنما</a><a href="#download">نصب</a><a href="#faq">پرسش‌ها</a><a href="https://github.com/mahdiimalekpour/HamFrameSync">GitHub ↗</a></div></nav>
 <main>
 <section class="hero">
-<div><div class="eyebrow"><bdi>ANDROID  /  V1.1.0</bdi></div>
+<div><div class="eyebrow"><bdi>ANDROID  /  V1.2.1</bdi></div>
 <h1>یک تصویر، دو ضبط،<br><em>یک زمان مشترک</em></h1>
 <p>با دوربین فیلم گرفته‌اید و صدا را با میکروفون جدا ضبط کرده‌اید؟ HamFrameSync اختلاف زمان را پیدا می‌کند تا روی گوشی، صدای میکروفون را با تصویر هماهنگ کنید.</p>
-<a class="btn" href="https://github.com/mahdiimalekpour/HamFrameSync/releases/download/v1.1.0/HamFrameSync-1.1.0.apk">دانلود برای اندروید <span aria-hidden="true">↓</span></a>
-<small>نسخهٔ ۱٫۱٫۰ · اندروید ۸ به بالا · <bdi>12.1 MB</bdi></small></div>
+<a class="btn" href="https://github.com/mahdiimalekpour/HamFrameSync/releases/download/v1.2.1/HamFrameSync-1.2.1.apk">دانلود برای اندروید <span aria-hidden="true">↓</span></a>
+<small>نسخهٔ ۱٫۲٫۱ · اندروید ۸ به بالا · <bdi>12.5 MB</bdi></small></div>
 <div class="deck">
 <div class="row"><strong>هم‌زمانی را امتحان کنید</strong><output dir="ltr" id="ms" for="offset">+320 ms</output></div>
 <svg id="tracks" viewBox="0 0 500 238" dir="ltr" role="img" aria-label="موج فیروزه‌ای صدای دوربین و موج بنفش صدای میکروفون است">
@@ -45,20 +45,24 @@ details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointe
 <input id="offset" dir="ltr" type="range" min="-500" max="500" step="10" value="320">
 <div class="row"><button id="align">هم‌زمان کن</button><button id="reset">شروع دوباره</button></div>
 <small>نمونهٔ تعاملی با موج‌های نمایشی و بدون صدا</small></div></section>
-<section id="guide"><h2>از ضبط تا خروجی</h2><p>نمای نسخهٔ ۱٫۱٫۰ با داده‌های نمونه</p><a href="studio-1.1.0.png"><img src="studio-1.1.0.png" loading="lazy" width="2820" height="2024" style="display:block;width:100%;height:auto" alt="انتخاب فایل، هماهنگ‌سازی خودکار و نمایش نتیجه در نسخهٔ فارسی"></a><div class="steps">
+<section id="language"><h2>زبان و ظاهر برنامه</h2>
+<p>برنامه به‌صورت پیش‌فرض فارسی باز می‌شود. چرخ‌دندهٔ کنار «درباره ما» را بزنید و در «زبان برنامه» فارسی، انگلیسی یا زبان سیستم را انتخاب کنید. این انتخاب فقط روی HamFrameSync اثر می‌گذارد.</p>
+<p>برای تغییر تم، حالت روشن، تیره یا خودکار را انتخاب کنید. در «قلم و اندازهٔ متن» می‌توانید فونت و اندازهٔ نوشته‌ها را تغییر دهید.</p>
+<a href="appearance-1.2.1.png"><img src="appearance-1.2.1.png" loading="lazy" width="2820" height="2024" style="display:block;width:100%;height:auto" alt="صفحهٔ درباره ما و تنظیمات زبان، تم و قلم در حالت تیره و روشن"></a></section>
+<section id="guide"><h2>از ضبط تا خروجی</h2><p>نمای نسخهٔ ۱٫۲٫۱ با داده‌های نمونه</p><a href="studio-1.2.1.png"><img src="studio-1.2.1.png" loading="lazy" width="2820" height="2024" style="display:block;width:100%;height:auto" alt="انتخاب فایل، هماهنگ‌سازی خودکار و نمایش نتیجه در نسخهٔ فارسی"></a><div class="steps">
 <article><bdi>01 / IMPORT</bdi><h3>دو فایل را انتخاب کنید</h3><p>در «ویدئوی دوربین» فیلم را از گالری یا فایل‌ها انتخاب کنید. در «صدای جداگانه» فایل میکروفون را باز کنید. برای تشخیص خودکار، هر دو ضبط باید بخشی از یک صدای مشترک را داشته باشند.</p></article>
-<article><bdi>02 / TIMELINE</bdi><h3>نقطهٔ شروع را پیدا کنید</h3><p>«هماهنگ‌سازی خودکار» را بزنید. با «باز کردن تایم‌لاین» وارد ویرایشگر شوید، صدای دوربین و میکروفون را جداگانه بشنوید و ترک A2 را بکشید. با Apply تنظیم را ثبت کنید.</p></article>
+<article><bdi>02 / TIMELINE</bdi><h3>نقطهٔ شروع را پیدا کنید</h3><p>«هماهنگ‌سازی خودکار» را بزنید. با «باز کردن تایم‌لاین» وارد ویرایشگر شوید، صدای دوربین و میکروفون را جداگانه بشنوید و ترک A2 را بکشید. با «اعمال» تنظیم را ثبت کنید.</p></article>
 <article><bdi>03 / EXPORT</bdi><h3>صدای نهایی را بسازید</h3><p>در «تنظیمات خروجی» صدای اصلی را جایگزین یا با ضبط دوم ترکیب کنید. برای ویدئو MP4 و برای صدای جدا WAV یا M4A را انتخاب کنید. سپس «اعمال» و «خروجی» را بزنید و محل ذخیره را مشخص کنید.</p></article>
 </div></section>
 <section class="split" id="download"><div><h2>نصب روی گوشی</h2>
 <ol><li>فایل APK را از همین صفحه دریافت کنید. برای به‌روزرسانی نسخه‌های رسمی قبلی نیازی به حذف برنامه ندارید.</li><li>فایل دانلودشده را باز کنید. اگر اندروید اجازهٔ نصب خواست، نام برنامه و منبع فایل را بررسی کنید و فقط برای همان منبع اجازه دهید.</li><li>پس از نصب، برنامه را باز کنید. اجازهٔ اعلان برای نمایش پیشرفت ذخیره در پس‌زمینه اختیاری است.</li></ol></div>
-<div><a class="btn" href="https://github.com/mahdiimalekpour/HamFrameSync/releases/download/v1.1.0/HamFrameSync-1.1.0.apk">دانلود APK نسخهٔ ۱٫۱٫۰ ↓</a>
-<p><a href="https://github.com/mahdiimalekpour/HamFrameSync/releases/tag/v1.1.0">جزئیات انتشار در گیت‌هاب</a></p>
-<details><summary>شناسه و اثر انگشت فایل</summary><code>com.example.hamframesync<br>SHA-256<br>D7F383BB553C5A725ABDF04453E623B14BC2AF68231E2B00F41F10092B3022B1</code></details></div></section>
+<div><a class="btn" href="https://github.com/mahdiimalekpour/HamFrameSync/releases/download/v1.2.1/HamFrameSync-1.2.1.apk">دانلود APK نسخهٔ ۱٫۲٫۱ ↓</a>
+<p><a href="https://github.com/mahdiimalekpour/HamFrameSync/releases/tag/v1.2.1">جزئیات انتشار در گیت‌هاب</a></p>
+<details><summary>شناسه و اثر انگشت فایل</summary><code>com.example.hamframesync<br>SHA-256<br>C77AE9BE3FE9018A5940A053C4D292FCB07A68BDF40F6424D0FE557720079777</code></details></div></section>
 <section id="faq"><h2>پرسش‌های متداول</h2>
 <details><summary>اگر ویدئوی آیفون در فهرست نبود چه کنم؟</summary><p>از «مرور همهٔ فایل‌ها» برای انتخاب MOV استفاده کنید. باز شدن فایل به کدک و پشتیبانی گوشی بستگی دارد. اگر صدای مشترک کافی نیست، از تنظیم دستی استفاده کنید.</p></details>
 <details><summary>آیا فایل‌های ضبط‌شده روی سرور فرستاده می‌شوند؟</summary><p>تحلیل و ساخت خروجی روی دستگاه انجام می‌شود. اگر فایل یا مقصدی از فضای ابری انتخاب کنید، دریافت و ذخیره به سرویس همان فضا وابسته است.</p></details>
-<details><summary>چطور دقت سینک را بررسی کنم؟</summary><p>روی صدایی کوتاه مثل دست زدن زوم کنید. با Set A و Set B محدوده را مشخص کنید و Loop را بزنید. هنگام پخش، حرکت تصویر را با صدا مقایسه کنید. تنظیم یک فریم و یک میلی‌ثانیه در دسترس است.</p></details>
+<details><summary>چطور دقت سینک را بررسی کنم؟</summary><p>روی صدایی کوتاه مثل دست زدن زوم کنید. با «شروع A» و «پایان B» محدوده را مشخص کنید و تکرار را روشن کنید. هنگام پخش، حرکت تصویر را با صدا مقایسه کنید. تنظیم یک فریم و یک میلی‌ثانیه در دسترس است.</p></details>
 <details><summary>می‌توانم هر دو صدا را نگه دارم؟</summary><p>برای دو ترک جدا در MP4 گزینهٔ «دو ترک مستقل» را انتخاب کنید. این حالت به صدای AAC دوربین نیاز دارد. برای یک ترک ترکیبی، «ترکیب دو صدا» را بزنید و بلندی هر منبع را جدا تنظیم کنید.</p></details>
 <details><summary>اگر هنگام نصب خطای تداخل بسته دیدم چه کنم؟</summary><p>ممکن است نسخه‌ای با امضای متفاوت روی گوشی باشد. ابتدا از فایل‌ها و اطلاعات خود پشتیبان بگیرید. اگر مشکل باقی ماند، مدل گوشی و متن خطا را بدون اطلاعات شخصی در گیت‌هاب گزارش کنید.</p></details>
 </section>
